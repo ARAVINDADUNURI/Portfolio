@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Aravind Adunuri - World-Class Cyberpunk Full Stack & Java Backend Developer Portfolio. Discover high-performance enterprise systems, microservices, and interactive applications.">
+    <title>Aravind Adunuri | Full-Stack & Java Backend Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            black: '#0A0A0F',
+                            dark: '#0D1117',
+                            cyan: '#00D4FF',
+                            violet: '#7B2FFF',
+                            gray: '#171B26',
+                            muted: '#8B8FA8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 20px rgba(0, 212, 255, 0.4)',
+                        'neon-violet': '0 0 20px rgba(123, 47, 255, 0.4)',
+                        'glass': '0 8px 32px 0 rgba(0, 212, 255, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #0A0A0F;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism utility */
+        .glass-card {
+            background: rgba(13, 17, 23, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 212, 255, 0.15);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(123, 47, 255, 0.4);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.15);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0A0A0F;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #171B26;
+            border-radius: 4px;
+            border: 2px solid #00D4FF;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00D4FF;
+        }
+
+        /* Scanline CRT overlay */
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%,
+                    rgba(0, 0, 0, 0.2) 50%);
+            background-size: 100% 4px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.12;
+        }
+
+        /* Gradient Text Helper */
+        .gradient-text {
+            background: linear-gradient(135deg, #00D4FF, #7B2FFF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Skill list transitions */
+        .skill-bar-fill {
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.1, 0.8, 0.2, 1);
+        }
+
+        /* Shimmer overlay for interactive cards */
+        .shimmer-bg {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer-bg::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg,
+                    transparent 45%,
+                    rgba(0, 212, 255, 0.1) 50%,
+                    transparent 55%);
+            transform: rotate(45deg);
+            transition: transform 0.5s ease;
+            pointer-events: none;
+        }
+
+        .shimmer-bg:hover::after {
+            transform: translate(50%, 50%) rotate(45deg);
+        }
+
+        /* Vertical Timeline line adjustment */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #00D4FF, #7B2FFF);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased text-slate-300 relative selection:bg-cyber-cyan selection:text-cyber-black">
+
+    <div class="scanlines"></div>
+    <canvas id="particleCanvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none opacity-40"></canvas>
+
+    <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3">
+        <button id="audioToggle" onclick="toggleAudio()"
+            class="w-12 h-12 rounded-full border border-cyber-cyan/30 bg-cyber-black/80 text-cyber-cyan flex items-center justify-center hover:border-cyber-cyan hover:text-white transition-all duration-300 hover:shadow-neon-cyan backdrop-blur-md"
+            title="Mute/Unmute UI SFX">
+            <i id="audioIcon" class="fas fa-volume-up"></i>
+        </button>
+        <button onclick="scrollToTop()"
+            class="w-12 h-12 rounded-full border border-cyber-violet/30 bg-cyber-black/80 text-cyber-violet flex items-center justify-center hover:border-cyber-violet hover:text-white transition-all duration-300 hover:shadow-neon-violet backdrop-blur-md"
+            title="Return to Top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <div id="hudNotification"
+        class="fixed top-24 right-6 z-50 transform translate-x-96 opacity-0 transition-all duration-500 max-w-sm glass-card p-4 rounded-lg border-l-4 border-l-cyber-cyan flex items-start gap-3 shadow-lg">
+        <div class="text-cyber-cyan mt-1">
+            <i class="fas fa-satellite-dish animate-pulse"></i>
+        </div>
+        <div>
+            <h4 class="font-mono text-xs text-cyber-cyan uppercase tracking-widest">System Uplink</h4>
+            <p id="notificationText" class="text-xs font-mono mt-1 text-slate-100">Telemetry modules initialized
+                successfully...</p>
+        </div>
+    </div>
+
+    <header
+        class="fixed top-0 left-0 w-full z-40 bg-cyber-black/70 backdrop-blur-md border-b border-cyber-cyan/10 transition-all duration-300"
+        id="mainHeader">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#home" class="font-display text-xl font-bold tracking-wider flex items-center gap-1.5"
+                onclick="playBeep(600, 0.1)">
+                <span class="gradient-text font-mono">&lt;</span>
+                <span class="gradient-text">Aravind Adunuri</span>
+                <span class="gradient-text font-mono">/&gt;</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-mono tracking-wider">
+                <a href="#home"
+                    class="nav-link text-slate-400 hover:text-cyber-cyan transition-colors py-2 relative group"
+                    data-section="home">
+                    Home
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#about"
+                    class="nav-link text-slate-400 hover:text-cyber-cyan transition-colors py-2 relative group"
+                    data-section="about">
+                    About
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#skills"
+                    class="nav-link text-slate-400 hover:text-cyber-cyan transition-colors py-2 relative group"
+                    data-section="skills">
+                    Skills
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#projects"
+                    class="nav-link text-slate-400 hover:text-cyber-cyan transition-colors py-2 relative group"
+                    data-section="projects">
+                    Projects
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#education"
+                    class="nav-link text-slate-400 hover:text-cyber-cyan transition-colors py-2 relative group"
+                    data-section="education">
+                    Education
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#contact"
+                    class="nav-link text-slate-400 hover:text-cyber-cyan transition-colors py-2 relative group"
+                    data-section="contact">
+                    Contact
+                    <span
+                        class="absolute bottom-0 left-0 w-0 h-0.5 bg-cyber-cyan transition-all duration-300 group-hover:w-full"></span>
+                </a>
+            </nav>
+
+            <div class="hidden md:flex items-center gap-4">
+                <button onclick="triggerResumePortal()"
+                    class="px-5 py-2 rounded-lg border border-cyber-cyan/30 bg-cyber-cyan/5 text-cyber-cyan font-mono text-xs tracking-wider hover:bg-cyber-cyan hover:text-cyber-black hover:border-cyber-cyan hover:shadow-neon-cyan transition-all duration-300">
+                    <i class="fas fa-file-invoice mr-2"></i>PREVIEW RESUME
+                </button>
+                <a href="#contact"
+                    class="px-5 py-2 rounded-lg bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-black font-bold font-mono text-xs tracking-wider hover:brightness-110 shadow-neon-cyan transition-all duration-300">
+                    <i class="fas fa-paper-plane mr-2"></i>HIRE ME
+                </a>
+            </div>
+
+            <button class="md:hidden text-slate-300 hover:text-cyber-cyan transition-colors focus:outline-none"
+                id="mobileMenuBtn">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <div class="hidden md:hidden border-t border-cyber-cyan/10 bg-cyber-dark/95 backdrop-blur-lg px-6 py-6 transition-all duration-300"
+            id="mobileMenu">
+            <nav class="flex flex-col gap-4 font-mono text-base tracking-wide">
+                <a href="#home" class="text-slate-300 hover:text-cyber-cyan transition-colors py-2"
+                    onclick="toggleMobileNav()">Home</a>
+                <a href="#about" class="text-slate-300 hover:text-cyber-cyan transition-colors py-2"
+                    onclick="toggleMobileNav()">About</a>
+                <a href="#skills" class="text-slate-300 hover:text-cyber-cyan transition-colors py-2"
+                    onclick="toggleMobileNav()">Skills</a>
+                <a href="#projects" class="text-slate-300 hover:text-cyber-cyan transition-colors py-2"
+                    onclick="toggleMobileNav()">Projects</a>
+                <a href="#education" class="text-slate-300 hover:text-cyber-cyan transition-colors py-2"
+                    onclick="toggleMobileNav()">Education</a>
+                <a href="#contact" class="text-slate-300 hover:text-cyber-cyan transition-colors py-2"
+                    onclick="toggleMobileNav()">Contact</a>
+                <hr class="border-white/10 my-2">
+                <div class="flex flex-col gap-3 pt-2">
+                    <button onclick="triggerResumePortal(); toggleMobileNav()"
+                        class="w-full text-center px-5 py-3 rounded-lg border border-cyber-cyan/30 bg-cyber-cyan/5 text-cyber-cyan font-mono text-sm hover:bg-cyber-cyan hover:text-cyber-black">
+                        <i class="fas fa-file-invoice mr-2"></i>PREVIEW RESUME
+                    </button>
+                    <a href="#contact"
+                        class="w-full text-center px-5 py-3 rounded-lg bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-black font-bold font-mono text-sm"
+                        onclick="toggleMobileNav()">
+                        HIRE ME
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-28 pb-16 px-6 relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,212,255,0.06),transparent_60%)] pointer-events-none">
+        </div>
+
+        <div class="max-w-7xl mx-auto w-full text-center relative z-10 space-y-8">
+            <div
+                class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-cyber-cyan/20 bg-cyber-cyan/5 font-mono text-xs text-cyber-cyan tracking-wide shadow-neon-cyan mx-auto">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>👋 AVAILABLE FOR DEPLOYMENT / OPPORTUNITIES</span>
+            </div>
+
+            <div class="space-y-3">
+                <p class="font-mono text-sm text-cyber-cyan uppercase tracking-widest font-semibold">// INITIALIZING
+                    INTERACTIVE SYSTEM</p>
+                <h1 class="text-5xl md:text-8xl font-display font-extrabold tracking-tight text-white leading-tight">
+                    Hi, I'm <span class="gradient-text">Aravind Adunuri</span>
+                </h1>
+            </div>
+
+            <div class="h-10 md:h-12 flex items-center justify-center font-mono text-xl md:text-3xl text-slate-200">
+                <span class="text-cyber-violet mr-3">&gt;</span>
+                <span id="typedText" class="border-r-2 border-cyber-cyan pr-1 font-semibold"></span>
+            </div>
+
+            <p class="text-base md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                Building tomorrow's web, today. Sculpting enterprise JVM logic and dynamic client-side architectures.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4 max-w-lg mx-auto pt-4">
+                <a href="#projects"
+                    class="flex-1 sm:flex-initial text-center px-8 py-4 bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-black font-bold font-mono text-sm rounded-lg hover:brightness-110 shadow-neon-cyan hover:scale-[1.02] transition-all duration-300">
+                    <i class="fas fa-project-diagram mr-2"></i>VIEW MY WORK
+                </a>
+                <button onclick="triggerResumePortal()"
+                    class="flex-1 sm:flex-initial text-center px-8 py-4 border border-cyber-cyan/30 bg-cyber-gray text-cyber-cyan font-bold font-mono text-sm rounded-lg hover:bg-cyber-cyan hover:text-cyber-black hover:border-cyber-cyan transition-all duration-300 hover:shadow-neon-cyan">
+                    <i class="fas fa-download mr-2"></i>GET RESUME
+                </button>
+                <a href="#contact"
+                    class="w-full sm:w-auto text-center px-8 py-4 border border-white/10 hover:border-cyber-violet text-slate-300 hover:text-white bg-cyber-black/50 font-mono text-sm rounded-lg transition-all duration-300">
+                    LET'S CONNECT <i class="fas fa-chevron-right ml-1.5 text-xs"></i>
+                </a>
+            </div>
+
+            <div class="flex items-center justify-center gap-6 pt-6">
+                <a href="https://github.com/ARAVINDADUNURI" target="_blank"
+                    class="w-12 h-12 rounded-lg border border-white/5 bg-cyber-gray flex items-center justify-center text-slate-300 hover:text-cyber-cyan hover:border-cyber-cyan hover:shadow-neon-cyan transition-all duration-300 text-lg">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/aravind-adunuri/" target="_blank"
+                    class="w-12 h-12 rounded-lg border border-white/5 bg-cyber-gray flex items-center justify-center text-slate-300 hover:text-cyber-cyan hover:border-cyber-cyan hover:shadow-neon-cyan transition-all duration-300 text-lg">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="mailto:aravindadunuri07@gmail.com"
+                    class="w-12 h-12 rounded-lg border border-white/5 bg-cyber-gray flex items-center justify-center text-slate-300 hover:text-cyber-cyan hover:border-cyber-cyan hover:shadow-neon-cyan transition-all duration-300 text-lg">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+
+            <div class="pt-12 animate-bounce flex flex-col items-center">
+                <span class="font-mono text-xs text-cyber-muted uppercase tracking-wider mb-2">SCROLL TELEMETRY</span>
+                <i class="fas fa-chevron-down text-cyber-cyan"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 px-6 border-t border-cyber-cyan/10 bg-cyber-dark/30 relative">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs text-cyber-cyan uppercase tracking-widest block mb-2">// COGNITIVE
+                        DOSSIER</span>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-tight">Biography &
+                        Profile Card</h2>
+                </div>
+                <div
+                    class="font-mono text-sm text-cyber-muted uppercase tracking-widest border-b border-cyber-cyan pb-1">
+                    01 // IDENTITY_CORE
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <div class="lg:col-span-5 flex justify-center">
+                    <div
+                        class="w-full max-w-sm glass-card rounded-2xl p-6 relative overflow-hidden border-t-2 border-t-cyber-cyan">
+                        <div class="absolute top-0 right-0 p-2 font-mono text-[9px] text-cyber-cyan/30 select-none">ID:
+                            ADUNURI_ARAVIND</div>
+
+                        <div class="flex items-center gap-4 pb-6 border-b border-white/10">
+                            <div class="relative">
+                                <div
+                                    class="w-16 h-16 rounded-full border-2 border-dashed border-cyber-cyan animate-spin duration-3000 absolute -inset-1">
+                                </div>
+                                <div
+                                    class="w-16 h-16 rounded-full bg-cyber-gray border border-cyber-cyan/40 flex items-center justify-center text-cyber-cyan text-2xl relative shadow-neon-cyan">
+                                    <i class="fas fa-user-astronaut"></i>
+                                </div>
+                                <span
+                                    class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-cyber-black animate-ping"></span>
+                                <span
+                                    class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-cyber-black"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-display text-lg font-bold text-white tracking-wide">Aravind Adunuri</h3>
+                                <p class="font-mono text-xs text-cyber-cyan mt-0.5">Full Stack & Java Intern</p>
+                                <p class="text-cyber-muted text-[11px] mt-1"><i
+                                        class="fas fa-map-marker-alt text-red-500 mr-1"></i> Telangana, India</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 py-4 border-b border-white/10 text-xs font-mono">
+                            <div>
+                                <p class="text-cyber-muted">CURRENT STATUS</p>
+                                <p class="text-white font-bold text-sm">OPEN TO WORK</p>
+                            </div>
+                            <div>
+                                <p class="text-cyber-muted">ACADEMICS (CGPA)</p>
+                                <p class="text-cyber-cyan font-bold text-sm">8.00 CGPA</p>
+                            </div>
+                            <div>
+                                <p class="text-cyber-muted">PRIMARY STACK</p>
+                                <p class="text-white font-bold text-sm">JAVA + REACT</p>
+                            </div>
+                            <div>
+                                <p class="text-cyber-muted">GRADUATION</p>
+                                <p class="text-cyber-violet font-bold text-sm">JUNE 2026</p>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 space-y-2">
+                            <div class="flex justify-between items-center text-[10px] font-mono text-cyber-muted">
+                                <span>PROCESSING CAPACITY</span>
+                                <span class="text-emerald-400">OPTIMAL // 100% DEDICATION</span>
+                            </div>
+                            <div class="w-full bg-cyber-gray rounded-full h-1.5 border border-white/5">
+                                <div
+                                    class="bg-gradient-to-r from-cyber-cyan to-cyber-violet h-full w-[100%] rounded-full">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-8">
+                    <h3 class="font-display text-2xl md:text-3xl font-semibold text-white">
+                        Converting abstract ideas into <span class="gradient-text">highly robust, high-performance
+                            systems</span>.
+                    </h3>
+
+                    <p class="text-slate-300 leading-relaxed text-base">
+                        Hi, I'm <strong class="text-white">Aravind Adunuri</strong>, a passionate Full Stack Developer
+                        who loves turning ideas into real digital experiences. I specialize in building scalable web
+                        applications with clean architecture and modern user interfaces.
+                    </p>
+
+                    <p class="text-slate-400 leading-relaxed text-base">
+                        Currently pursuing my B.Tech in CSE (AI & ML) at Jayamukhi Institute of Technological Sciences
+                        and actively applying my skills to real-world projects. I'm a fast learner who thrives in
+                        collaborative environments and is always eager to take on new challenges.
+                    </p>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-4 border-t border-white/10 text-center">
+                        <div class="p-4 rounded-xl border border-white/5 bg-cyber-gray/30">
+                            <span class="block text-3xl font-bold font-mono text-cyber-cyan" data-count="5">0</span>
+                            <span class="text-xs font-mono text-cyber-muted uppercase block mt-1">Projects Built</span>
+                        </div>
+                        <div class="p-4 rounded-xl border border-white/5 bg-cyber-gray/30">
+                            <span class="block text-3xl font-bold font-mono text-cyber-violet" data-count="12">0</span>
+                            <span class="text-xs font-mono text-cyber-muted uppercase block mt-1">Tech Stacks</span>
+                        </div>
+                        <div class="p-4 rounded-xl border border-white/5 bg-cyber-gray/30">
+                            <span class="block text-3xl font-bold font-mono text-cyber-cyan" data-count="5">0</span>
+                            <span class="text-xs font-mono text-cyber-muted uppercase block mt-1">Certifications</span>
+                        </div>
+                        <div class="p-4 rounded-xl border border-white/5 bg-cyber-gray/30">
+                            <span class="block text-3xl font-bold font-mono text-cyber-violet" data-count="100">0</span>
+                            <span class="text-xs font-mono text-cyber-muted uppercase block mt-1">% Dedication</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h4 class="font-mono text-xs text-cyber-muted uppercase tracking-widest">Core Behavioral Traits
+                        </h4>
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="px-4 py-2 rounded-lg bg-cyber-gray border border-white/10 font-mono text-xs text-white flex items-center gap-2 hover:border-cyber-cyan hover:shadow-neon-cyan transition-all duration-300">
+                                <i class="fas fa-bolt text-cyber-cyan"></i> 🚀 Fast Learner
+                            </span>
+                            <span
+                                class="px-4 py-2 rounded-lg bg-cyber-gray border border-white/10 font-mono text-xs text-white flex items-center gap-2 hover:border-cyber-cyan hover:shadow-neon-cyan transition-all duration-300">
+                                <i class="fas fa-users text-cyber-violet"></i> 🤝 Team Player
+                            </span>
+                            <span
+                                class="px-4 py-2 rounded-lg bg-cyber-gray border border-white/10 font-mono text-xs text-white flex items-center gap-2 hover:border-cyber-cyan hover:shadow-neon-cyan transition-all duration-300">
+                                <i class="fas fa-bullseye text-cyber-cyan"></i> 🎯 Detail-Oriented
+                            </span>
+                            <span
+                                class="px-4 py-2 rounded-lg bg-cyber-gray border border-white/10 font-mono text-xs text-white flex items-center gap-2 hover:border-cyber-cyan hover:shadow-neon-cyan transition-all duration-300">
+                                <i class="fas fa-brain text-cyber-violet"></i> 🧠 Problem Solver
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 px-6 border-t border-cyber-cyan/10 relative">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs text-cyber-cyan uppercase tracking-widest block mb-2">// TECHNICAL
+                        CAPACITY</span>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-tight">My Technical
+                        Arsenal</h2>
+                </div>
+                <div
+                    class="font-mono text-sm text-cyber-muted uppercase tracking-widest border-b border-cyber-cyan pb-1">
+                    02 // STACK_INVENTORY
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <div class="lg:col-span-5 space-y-6 bg-cyber-gray/25 p-6 rounded-2xl border border-white/5">
+                    <h3
+                        class="font-mono text-sm text-cyber-cyan uppercase tracking-widest border-b border-white/10 pb-2">
+                        // PRIMARY COMPETENCY LEVELS</h3>
+
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-1">
+                                <span class="text-slate-200">Java Standard Edition</span>
+                                <span class="text-cyber-cyan">80%</span>
+                            </div>
+                            <div class="w-full bg-cyber-gray rounded-full h-2 border border-white/5">
+                                <div class="bg-cyber-cyan h-full rounded-full skill-bar-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-1">
+                                <span class="text-slate-200">React.js Frontend</span>
+                                <span class="text-cyber-cyan">70%</span>
+                            </div>
+                            <div class="w-full bg-cyber-gray rounded-full h-2 border border-white/5">
+                                <div class="bg-cyber-cyan h-full rounded-full skill-bar-fill" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-1">
+                                <span class="text-slate-200">Spring Boot Backend</span>
+                                <span class="text-cyber-cyan">70%</span>
+                            </div>
+                            <div class="w-full bg-cyber-gray rounded-full h-2 border border-white/5">
+                                <div class="bg-cyber-cyan h-full rounded-full skill-bar-fill" style="width: 70%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-1">
+                                <span class="text-slate-200">MySQL / JPA Persistence</span>
+                                <span class="text-cyber-cyan">75%</span>
+                            </div>
+                            <div class="w-full bg-cyber-gray rounded-full h-2 border border-white/5">
+                                <div class="bg-cyber-cyan h-full rounded-full skill-bar-fill" style="width: 75%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between font-mono text-xs mb-1">
+                                <span class="text-slate-200">JavaScript ES6+</span>
+                                <span class="text-cyber-cyan">65%</span>
+                            </div>
+                            <div class="w-full bg-cyber-gray rounded-full h-2 border border-white/5">
+                                <div class="bg-cyber-cyan h-full rounded-full skill-bar-fill" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass-card p-6 rounded-xl relative overflow-hidden group">
+                        <div
+                            class="absolute top-0 right-0 p-3 text-white/5 font-mono text-3xl select-none group-hover:text-cyber-cyan/10 transition-colors">
+                            <i class="fab fa-react"></i>
+                        </div>
+                        <h4
+                            class="font-mono text-base font-bold text-cyber-cyan tracking-wide border-b border-cyber-cyan/20 pb-2 mb-4">
+                            ⚛️ FRONTEND</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">HTML5</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">CSS3</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">JavaScript</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">React.js</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Tailwind
+                                CSS</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Bootstrap</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Responsive
+                                Design</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl relative overflow-hidden group">
+                        <div
+                            class="absolute top-0 right-0 p-3 text-white/5 font-mono text-3xl select-none group-hover:text-cyber-violet/10 transition-colors">
+                            <i class="fab fa-java"></i>
+                        </div>
+                        <h4
+                            class="font-mono text-base font-bold text-cyber-violet tracking-wide border-b border-cyber-violet/20 pb-2 mb-4">
+                            ☕ BACKEND</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Java
+                                SE</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Spring
+                                Boot</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">JDBC</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Servlets</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">JSP</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">REST
+                                APIs</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl relative overflow-hidden group">
+                        <div
+                            class="absolute top-0 right-0 p-3 text-white/5 font-mono text-3xl select-none group-hover:text-cyber-cyan/10 transition-colors">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4
+                            class="font-mono text-base font-bold text-cyber-cyan tracking-wide border-b border-cyber-cyan/20 pb-2 mb-4">
+                            🗄️ DATABASE & ORM</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">MySQL</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">MongoDB</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Hibernate</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Spring
+                                Data JPA</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl relative overflow-hidden group">
+                        <div
+                            class="absolute top-0 right-0 p-3 text-white/5 font-mono text-3xl select-none group-hover:text-cyber-violet/10 transition-colors">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h4
+                            class="font-mono text-base font-bold text-cyber-violet tracking-wide border-b border-cyber-violet/20 pb-2 mb-4">
+                            🔧 TOOLS & DEVOPS</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Git</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">GitHub</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Maven</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">VS
+                                Code</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">IntelliJ
+                                IDEA</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Eclipse</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card p-6 rounded-xl relative overflow-hidden group md:col-span-2">
+                        <div
+                            class="absolute top-0 right-0 p-3 text-white/5 font-mono text-3xl select-none group-hover:text-cyber-cyan/10 transition-colors">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4
+                            class="font-mono text-base font-bold text-cyber-cyan tracking-wide border-b border-cyber-cyan/20 pb-2 mb-4">
+                            🧠 CORE COMPUTER SCIENCE</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">OOP
+                                (Object Oriented Programming)</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Collections
+                                Framework</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Multithreading</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Exception
+                                Handling</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Database
+                                Management (DBMS)</span>
+                            <span
+                                class="px-2.5 py-1 rounded bg-cyber-black border border-white/5 font-mono text-xs text-slate-300">Agile
+                                Basics</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-24 px-6 border-t border-cyber-cyan/10 bg-cyber-dark/10 relative">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs text-cyber-cyan uppercase tracking-widest block mb-2">// ARTIFACT
+                        ARCHIVES</span>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-tight">Things I've Built
+                    </h2>
+                </div>
+                <div
+                    class="font-mono text-sm text-cyber-muted uppercase tracking-widest border-b border-cyber-cyan pb-1">
+                    03 // PROJECT_CATALOGUE
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <div
+                    class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between shimmer-bg group transition-all duration-300 hover:-translate-y-2 hover:border-cyber-cyan/40 hover:shadow-neon-cyan">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-mono text-[10px] text-cyber-cyan bg-cyber-cyan/10 border border-cyber-cyan/30 py-1 px-2.5 rounded">
+                                SPRING BOOT & REST SERVICES
+                            </span>
+                            <span class="font-mono text-[10px] text-cyber-muted">ID: FOOD_OMS_2026</span>
+                        </div>
+
+                        <h3
+                            class="text-2xl font-display font-bold text-white group-hover:text-cyber-cyan transition-colors">
+                            Food Order Management System</h3>
+
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Robust enterprise-scale ordering engine that manages catalogs, shopping cart validation,
+                            user checkout, and transaction persistence with strict relational database constraints.
+                        </p>
+
+                        <div class="p-4 rounded-lg bg-cyber-black/80 border border-white/5 space-y-2">
+                            <div class="flex justify-between text-xs font-mono text-cyber-muted">
+                                <span>Architecture:</span>
+                                <span class="text-white">MVC / JPA Hibernate</span>
+                            </div>
+                            <div class="flex justify-between text-xs font-mono text-cyber-muted">
+                                <span>Relationships:</span>
+                                <span class="text-white">One-To-Many Entities</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-300">Java</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-300">Spring
+                                Boot</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-300">Hibernate</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-300">MySQL</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="px-6 py-4 bg-cyber-black/40 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                        <a href="https://github.com/ARAVINDADUNURI" target="_blank"
+                            class="text-cyber-cyan hover:text-white transition-colors flex items-center gap-1.5">
+                            <i class="fab fa-github"></i> REPO CODE
+                        </a>
+                        <span class="text-cyber-muted">READY TO DEPLOY</span>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between shimmer-bg group transition-all duration-300 hover:-translate-y-2 hover:border-cyber-violet/40 hover:shadow-neon-violet">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-mono text-[10px] text-cyber-violet bg-cyber-violet/10 border border-cyber-violet/30 py-1 px-2.5 rounded">
+                                CORE JVM CONSOLE ENVIRONMENT
+                            </span>
+                            <span class="font-mono text-[10px] text-cyber-muted">ID: JVM_MP_2026</span>
+                        </div>
+
+                        <h3
+                            class="text-2xl font-display font-bold text-white group-hover:text-cyber-violet transition-colors">
+                            Music Player Application</h3>
+
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Performance-tuned audio simulation engine utilizing structural Java collections to organize,
+                            control, and process 100+ tracks securely with minimal latency.
+                        </p>
+
+                        <div class="p-4 rounded-lg bg-cyber-black/80 border border-white/5 space-y-2">
+                            <div class="flex justify-between text-xs font-mono text-cyber-muted">
+                                <span>Optimization:</span>
+                                <span class="text-white">Custom Array indexing</span>
+                            </div>
+                            <div class="flex justify-between text-xs font-mono text-cyber-muted">
+                                <span>Lookup Speedup:</span>
+                                <span class="text-white">+18% Processing Accel</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-300">Core
+                                Java</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-300">OOP</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-300">ArrayList</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="px-6 py-4 bg-cyber-black/40 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                        <a href="https://github.com/ARAVINDADUNURI" target="_blank"
+                            class="text-cyber-violet hover:text-white transition-colors flex items-center gap-1.5">
+                            <i class="fab fa-github"></i> REPO CODE
+                        </a>
+                        <span class="text-cyber-muted">BENCHMARKED</span>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between shimmer-bg border-dashed group transition-all duration-300 hover:border-cyber-cyan/40">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-mono text-[10px] text-amber-400 bg-amber-400/10 border border-amber-400/30 py-1 px-2.5 rounded">
+                                <i class="fas fa-hammer mr-1"></i> IN DEVELOPMENT
+                            </span>
+                            <span class="font-mono text-[10px] text-cyber-muted">ID: SECURE_ECOMM</span>
+                        </div>
+
+                        <h3 class="text-2xl font-display font-bold text-slate-200">E-Commerce Web Application</h3>
+
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Full-featured platform with multi-role access control, cart optimization workflows, Stripe
+                            gateways, and reactive telemetry dashboards.
+                        </p>
+
+                        <div class="p-4 rounded-lg bg-cyber-black/80 border border-white/5 space-y-2">
+                            <div class="flex justify-between text-xs font-mono text-cyber-muted">
+                                <span>Frontend Tier:</span>
+                                <span class="text-white">React & Tailwind CSS</span>
+                            </div>
+                            <div class="flex justify-between text-xs font-mono text-cyber-muted">
+                                <span>Backend Tier:</span>
+                                <span class="text-white">Spring Boot + MongoDB</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-400">React.js</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-400">MongoDB</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-400">Stripe
+                                API</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="px-6 py-4 bg-cyber-black/40 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                        <span class="text-amber-400">CONSTRUCTING...</span>
+                        <span class="text-cyber-muted">SABRE CORE ENGINE</span>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between shimmer-bg border-dashed group transition-all duration-300 hover:border-cyber-violet/40">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-mono text-[10px] text-indigo-400 bg-indigo-400/10 border border-indigo-400/30 py-1 px-2.5 rounded">
+                                <i class="fas fa-calendar mr-1"></i> PLANNED STAGE
+                            </span>
+                            <span class="font-mono text-[10px] text-cyber-muted">ID: KANBAN_CORE</span>
+                        </div>
+
+                        <h3 class="text-2xl font-display font-bold text-slate-400">Task Management System</h3>
+
+                        <p class="text-slate-500 text-sm leading-relaxed">
+                            A collaborative team dashboard emphasizing sub-task scheduling, dynamic web socket relays,
+                            and resource thread allocations.
+                        </p>
+
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-500">Spring
+                                Boot</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-500">React.js</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-500">MySQL
+                                DB</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="px-6 py-4 bg-cyber-black/40 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                        <span class="text-indigo-400">SYS PARSING PRE-CONFIG...</span>
+                        <span class="text-cyber-muted">SCHEDULER ENGINE</span>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between shimmer-bg group transition-all duration-300 hover:-translate-y-2 hover:border-cyber-cyan/40 hover:shadow-neon-cyan">
+                    <div class="p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-mono text-[10px] text-cyber-cyan bg-cyber-cyan/10 border border-cyber-cyan/30 py-1 px-2.5 rounded">
+                                FRONTEND PORTFOLIO ARCHITECTURE
+                            </span>
+                            <span class="font-mono text-[10px] text-cyber-muted">ID: PORTFOLIO_M4</span>
+                        </div>
+
+                        <h3
+                            class="text-2xl font-display font-bold text-white group-hover:text-cyber-cyan transition-colors">
+                            Digital Command Center</h3>
+
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            This portfolio ecosystem designed for tech recruiters. Features interactive synthesizers, an
+                            terminal control prompt, and canvas simulations.
+                        </p>
+
+                        <div class="flex flex-wrap gap-1.5 pt-2">
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-300">HTML5</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-300">Tailwind
+                                CSS</span>
+                            <span
+                                class="px-2 py-0.5 rounded bg-cyber-gray border border-white/5 font-mono text-[10px] text-slate-300">JavaScript</span>
+                        </div>
+                    </div>
+
+                    <div
+                        class="px-6 py-4 bg-cyber-black/40 border-t border-white/5 flex items-center justify-between text-xs font-mono">
+                        <a href="https://github.com/ARAVINDADUNURI" target="_blank"
+                            class="text-cyber-cyan hover:text-white transition-colors flex items-center gap-1.5">
+                            <i class="fab fa-github"></i> REPO CODE
+                        </a>
+                        <span class="text-cyber-muted">META ACTIVE</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-24 px-6 border-t border-cyber-cyan/10 relative">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs text-cyber-cyan uppercase tracking-widest block mb-2">// COGNITIVE
+                        ACQUISITIONS</span>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-tight">Academic Timeline
+                    </h2>
+                </div>
+                <div
+                    class="font-mono text-sm text-cyber-muted uppercase tracking-widest border-b border-cyber-cyan pb-1">
+                    04 // EDUCATION_TIERS
+                </div>
+            </div>
+
+            <div class="max-w-3xl mx-auto relative pl-10 timeline-line py-6 space-y-12">
+
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[30px] top-1.5 w-5 h-5 rounded-full bg-cyber-cyan border-2 border-cyber-black group-hover:animate-ping">
+                    </div>
+                    <div
+                        class="absolute -left-[30px] top-1.5 w-5 h-5 rounded-full bg-cyber-cyan border-2 border-cyber-black">
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl border-l-4 border-l-cyber-cyan bg-cyber-gray/20 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-display font-bold text-white">Bachelor of Technology
+                                    (B.Tech)</h3>
+                                <p class="text-sm font-mono text-cyber-cyan mt-0.5">Computer Science & Engineering
+                                    (AIML)</p>
+                            </div>
+                            <span
+                                class="sm:text-right bg-cyber-cyan/10 border border-cyber-cyan/30 text-cyber-cyan text-xs font-mono py-1 px-3 rounded whitespace-nowrap self-start sm:self-center">
+                                2022 - 2026
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-300">
+                            <strong>Jayamukhi Institute of Technological Sciences</strong>, Narsampet, Warangal.<br>
+                            Specializing in algorithmic systems, neural pipeline integrations, relational relational
+                            modeling, and secure backend servers.
+                        </p>
+
+                        <div class="p-4 rounded bg-cyber-black/50 border border-white/5 space-y-2">
+                            <p class="text-xs font-mono text-cyber-muted"><i
+                                    class="fas fa-book mr-1.5 text-cyber-cyan"></i> Relevant Coursework:</p>
+                            <p class="text-xs text-slate-200 leading-relaxed font-mono">
+                                Data Structures and Algorithms (DSA), Database Management Systems (DBMS), Operating
+                                Systems (OS), Machine Learning, Web Development, Object-Oriented Modeling.
+                            </p>
+                        </div>
+
+                        <div class="pt-2 flex justify-between items-center text-xs font-mono border-t border-white/10">
+                            <span class="text-cyber-muted uppercase">ACADEMIC TELEMETRY</span>
+                            <span class="text-emerald-400 font-bold text-sm">GPA: 8.00 / 10.0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative group">
+                    <div
+                        class="absolute -left-[30px] top-1.5 w-5 h-5 rounded-full bg-cyber-violet border-2 border-cyber-black group-hover:animate-ping">
+                    </div>
+                    <div
+                        class="absolute -left-[30px] top-1.5 w-5 h-5 rounded-full bg-cyber-violet border-2 border-cyber-black">
+                    </div>
+
+                    <div class="glass-card p-6 rounded-2xl border-l-4 border-l-cyber-violet bg-cyber-gray/20 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-xl md:text-2xl font-display font-bold text-white">Java Development
+                                    Intern</h3>
+                                <p class="text-sm font-mono text-cyber-violet mt-0.5">Cognifyz Technologies (Remote
+                                    Deployment)</p>
+                            </div>
+                            <span
+                                class="sm:text-right bg-cyber-violet/10 border border-cyber-violet/30 text-cyber-violet text-xs font-mono py-1 px-3 rounded whitespace-nowrap self-start sm:self-center">
+                                Mar 2026 - Apr 2026
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-300">
+                            Applied core Java, Spring Boot, JDBC, and Hibernate configurations to build robust
+                            transactional models and optimized server components.
+                        </p>
+
+                        <ul class="list-disc list-inside text-xs text-slate-300 space-y-1.5 font-mono">
+                            <li>Enhanced backend logic by implementing OOP concepts, improving application performance
+                                by <strong class="text-white">15%</strong>.</li>
+                            <li>Collaborated with remote delivery teams, saving <strong class="text-white">10%</strong>
+                                task debugging time.</li>
+                            <li>Integrated collection paradigms for thread safety and clean database updates.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 border-t border-cyber-cyan/10 bg-cyber-dark/30 relative">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs text-cyber-cyan uppercase tracking-widest block mb-2">// SECURITY
+                        CREDENTIALS</span>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-tight">Achievements &
+                        Certifications</h2>
+                </div>
+                <div
+                    class="font-mono text-sm text-cyber-muted uppercase tracking-widest border-b border-cyber-cyan pb-1">
+                    05 // CERTIFICATION_KEYS
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div
+                    class="glass-card p-5 rounded-xl flex items-center gap-4 hover:border-cyber-cyan/50 transition-colors">
+                    <div
+                        class="w-14 h-14 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center text-cyber-cyan text-2xl shrink-0 shadow-neon-cyan">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-sm font-bold text-white leading-snug">Hands-on Java</h4>
+                        <p class="text-xs text-cyber-muted mt-0.5">Frontlines Edu Tech Private Limited (FLM)</p>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card p-5 rounded-xl flex items-center gap-4 hover:border-cyber-violet/50 transition-colors">
+                    <div
+                        class="w-14 h-14 rounded-lg bg-cyber-violet/10 border border-cyber-violet/20 flex items-center justify-center text-cyber-violet text-2xl shrink-0 shadow-neon-violet">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-sm font-bold text-white leading-snug">Python for Data Science</h4>
+                        <p class="text-xs text-cyber-muted mt-0.5">IBM Cognitive Class Academy</p>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card p-5 rounded-xl flex items-center gap-4 hover:border-cyber-cyan/50 transition-colors">
+                    <div
+                        class="w-14 h-14 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center text-cyber-cyan text-2xl shrink-0 shadow-neon-cyan">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-sm font-bold text-white leading-snug">Gen AI Powered Data Analytics
+                        </h4>
+                        <p class="text-xs text-cyber-muted mt-0.5">Tata Group Virtual Simulation</p>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card p-5 rounded-xl flex items-center gap-4 hover:border-cyber-violet/50 transition-colors">
+                    <div
+                        class="w-14 h-14 rounded-lg bg-cyber-violet/10 border border-cyber-violet/20 flex items-center justify-center text-cyber-violet text-2xl shrink-0 shadow-neon-violet">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-sm font-bold text-white leading-snug">Data Analytics Simulation
+                        </h4>
+                        <p class="text-xs text-cyber-muted mt-0.5">Deloitte Virtual Experience</p>
+                    </div>
+                </div>
+
+                <div
+                    class="glass-card p-5 rounded-xl flex items-center gap-4 hover:border-cyber-cyan/50 transition-colors">
+                    <div
+                        class="w-14 h-14 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center text-cyber-cyan text-2xl shrink-0 shadow-neon-cyan">
+                        <i class="fas fa-terminal"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-sm font-bold text-white leading-snug">Introduction to R Programming
+                        </h4>
+                        <p class="text-xs text-cyber-muted mt-0.5">Infosys Virtual Training</p>
+                    </div>
+                </div>
+
+                <div class="border border-dashed border-white/10 p-5 rounded-xl flex items-center gap-4">
+                    <div
+                        class="w-14 h-14 rounded-lg border border-dashed border-white/20 flex items-center justify-center text-slate-500 text-xl shrink-0">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-sm font-bold text-slate-500 leading-snug">Next Core Key</h4>
+                        <p class="text-xs text-slate-600 mt-0.5">Awaiting Next Sprint Deployment</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="terminal" class="py-24 px-6 border-t border-cyber-cyan/10 relative no-print">
+        <div class="max-w-4xl mx-auto space-y-10">
+            <div class="text-center">
+                <span class="font-mono text-xs text-cyber-cyan uppercase tracking-widest block mb-2">// DIRECT ACCESS
+                    SHELL</span>
+                <h2 class="text-3xl font-display font-bold text-white tracking-tight">Interactive Cyber Shell</h2>
+                <p class="text-xs text-cyber-muted font-mono mt-1">FOR RECRUITERS: Type <strong
+                        class="text-cyber-cyan">'help'</strong> to initialize operations</p>
+            </div>
+
+            <div
+                class="w-full rounded-2xl border border-cyber-cyan/20 bg-cyber-black overflow-hidden shadow-neon-cyan font-mono text-sm leading-relaxed">
+                <div
+                    class="bg-cyber-gray px-4 py-3 border-b border-white/5 flex items-center justify-between select-none">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                        <span class="text-xs text-slate-400 ml-2">aravind@adunuri-cyber-node:~</span>
+                    </div>
+                    <span class="text-[10px] text-cyber-cyan">SECURE_SHELL_v5.0</span>
+                </div>
+
+                <div id="terminalOutput" class="p-5 h-80 overflow-y-auto space-y-2 text-slate-300">
+                    <div class="text-cyber-cyan font-bold">Initializing Secure Node Transmission protocol... SUCCESS
+                    </div>
+                    <div class="text-slate-500">Aravind Adunuri - Standard Console Interface v1.0.0</div>
+                    <div class="text-xs text-slate-400 mt-1">Type commands: <strong
+                            class="text-cyber-cyan">'help'</strong>, <strong class="text-cyber-cyan">'skills'</strong>,
+                        <strong class="text-cyber-cyan">'projects'</strong>, <strong
+                            class="text-cyber-cyan">'contact'</strong>, <strong
+                            class="text-cyber-cyan">'download'</strong>, <strong
+                            class="text-cyber-cyan">'clear'</strong>.</div>
+                </div>
+
+                <div class="bg-cyber-gray/50 px-5 py-3 border-t border-white/5 flex items-center gap-2">
+                    <span class="text-cyber-cyan font-bold">guest@aravind-node:~$</span>
+                    <input type="text" id="terminalInput"
+                        class="flex-1 bg-transparent border-none outline-none focus:ring-0 text-cyber-cyan font-mono font-bold"
+                        autocomplete="off" placeholder="Enter cyber command..." onkeydown="handleTerminalSubmit(event)">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section
+        class="py-20 px-6 border-t border-cyber-cyan/10 bg-gradient-to-r from-cyber-black via-cyber-gray to-cyber-black text-center relative overflow-hidden">
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(123,47,255,0.05),transparent_70%)] pointer-events-none">
+        </div>
+        <div class="max-w-4xl mx-auto space-y-6 relative z-10">
+            <div class="text-5xl text-cyber-cyan mb-2">
+                <i class="fas fa-rocket animate-pulse"></i>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-display font-extrabold text-white">Let's Craft High Performance
+                Software Together</h2>
+            <p class="text-slate-300 max-w-2xl mx-auto leading-relaxed text-sm md:text-base">
+                I am actively seeking my first full-time opportunity as a Full Stack Developer. I am ready to contribute
+                from Day 1, bring fresh perspective, and grow alongside a strong engineering team.
+            </p>
+            <div class="flex items-center justify-center gap-3 font-mono text-xs text-cyber-cyan">
+                <span>FULL-TIME</span>
+                <span class="text-cyber-muted">•</span>
+                <span>INTERNSHIP</span>
+                <span class="text-cyber-muted">•</span>
+                <span>REMOTE & HYBRID</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 pt-4">
+                <button onclick="triggerResumePortal()"
+                    class="px-6 py-3 rounded-lg bg-cyber-cyan text-cyber-black font-bold font-mono text-xs hover:brightness-110 shadow-neon-cyan transition-all duration-300">
+                    <i class="fas fa-file-invoice mr-2"></i>VIEW MY FULL RESUME
+                </button>
+                <a href="#contact"
+                    class="px-6 py-3 rounded-lg border border-cyber-violet/30 bg-cyber-violet/10 hover:bg-cyber-violet hover:text-white text-cyber-violet font-bold font-mono text-xs hover:shadow-neon-violet transition-all duration-300">
+                    LET'S TALK COMS <i class="fas fa-phone ml-1.5 text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 px-6 border-t border-cyber-cyan/10 relative">
+        <div class="max-w-7xl mx-auto space-y-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs text-cyber-cyan uppercase tracking-widest block mb-2">// SECURE
+                        SIGNAL CHANNEL</span>
+                    <h2 class="text-3xl md:text-5xl font-display font-bold text-white tracking-tight">Dispatch Signal
+                    </h2>
+                </div>
+                <div
+                    class="font-mono text-sm text-cyber-muted uppercase tracking-widest border-b border-cyber-cyan pb-1">
+                    06 // OUTBOUND_CONNECTIONS
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <div class="lg:col-span-5 space-y-6 font-mono text-sm">
+                    <h3 class="font-display text-2xl font-bold text-white normal-case">Contact Coordinates</h3>
+                    <p class="text-slate-400 leading-relaxed font-sans text-xs">
+                        Drop a transmission through the encrypted signal mesh below. I actively respond to all
+                        professional emails and system inquiries.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div
+                            class="p-4 rounded-xl border border-white/5 bg-cyber-gray/30 flex items-center gap-4 hover:border-cyber-cyan/30 transition-all duration-300">
+                            <span
+                                class="w-10 h-10 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center text-cyber-cyan text-base shrink-0"><i
+                                    class="fas fa-envelope"></i></span>
+                            <div>
+                                <p class="text-[10px] text-cyber-muted uppercase">SYSTEM MAILBOX</p>
+                                <a href="mailto:aravindadunuri07@gmail.com"
+                                    class="text-white hover:text-cyber-cyan transition-colors text-xs">aravindadunuri07@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div
+                            class="p-4 rounded-xl border border-white/5 bg-cyber-gray/30 flex items-center gap-4 hover:border-cyber-cyan/30 transition-all duration-300">
+                            <span
+                                class="w-10 h-10 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center text-cyber-cyan text-base shrink-0"><i
+                                    class="fas fa-phone-alt"></i></span>
+                            <div>
+                                <p class="text-[10px] text-cyber-muted uppercase">VOICE SECURE BAND</p>
+                                <a href="tel:+916309791871"
+                                    class="text-white hover:text-cyber-cyan transition-colors text-xs">+91
+                                    6309791871</a>
+                            </div>
+                        </div>
+
+                        <div
+                            class="p-4 rounded-xl border border-white/5 bg-cyber-gray/30 flex items-center gap-4 hover:border-cyber-cyan/30 transition-all duration-300">
+                            <span
+                                class="w-10 h-10 rounded-lg bg-cyber-cyan/10 border border-cyber-cyan/20 flex items-center justify-center text-cyber-cyan text-base shrink-0"><i
+                                    class="fas fa-map-marker-alt"></i></span>
+                            <div>
+                                <p class="text-[10px] text-cyber-muted uppercase">BASE STATION COORDINATES</p>
+                                <span class="text-white text-xs">Jangaon, Telangana, India</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="contactForm" onsubmit="handleFormSubmission(event)"
+                        class="glass-card p-6 md:p-8 rounded-2xl border border-white/5 space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="font-mono text-xs text-cyber-muted uppercase tracking-widest">TRANSMITTER
+                                    NAME</label>
+                                <input type="text" id="formName" required
+                                    class="w-full bg-cyber-black border border-white/10 focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan text-white rounded-lg px-4 py-3 text-sm outline-none transition-all duration-300 font-mono focus:shadow-neon-cyan"
+                                    placeholder="System user identity">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-mono text-xs text-cyber-muted uppercase tracking-widest">TRANSMISSION
+                                    ENVELOPE (EMAIL)</label>
+                                <input type="email" id="formEmail" required
+                                    class="w-full bg-cyber-black border border-white/10 focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan text-white rounded-lg px-4 py-3 text-sm outline-none transition-all duration-300 font-mono focus:shadow-neon-cyan"
+                                    placeholder="user@target.com">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="font-mono text-xs text-cyber-muted uppercase tracking-widest">TRANSMISSION
+                                CORE (SUBJECT)</label>
+                            <input type="text" id="formSubject" required
+                                class="w-full bg-cyber-black border border-white/10 focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan text-white rounded-lg px-4 py-3 text-sm outline-none transition-all duration-300 font-mono focus:shadow-neon-cyan"
+                                placeholder="Inquiry target sector">
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="font-mono text-xs text-cyber-muted uppercase tracking-widest">TELEMETRY
+                                ENCRYPTED MESSAGE BODY</label>
+                            <textarea id="formMessage" required rows="5"
+                                class="w-full bg-cyber-black border border-white/10 focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan text-white rounded-lg px-4 py-3 text-sm outline-none transition-all duration-300 font-mono focus:shadow-neon-cyan"
+                                placeholder="Define system parameters, target configurations..."></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <button type="submit"
+                                class="flex-1 text-center py-4 bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-black font-bold font-mono text-xs rounded-lg hover:brightness-110 shadow-neon-cyan transition-all duration-300">
+                                <i class="fas fa-paper-plane mr-2"></i>SEND SECURE TRANSMISSION SIGNAL
+                            </button>
+                            <button type="button" onclick="triggerResumePortal()"
+                                class="sm:flex-initial text-center px-6 py-4 border border-white/10 hover:border-cyber-cyan bg-cyber-black text-slate-300 hover:text-white font-mono text-xs rounded-lg transition-all duration-300">
+                                <i class="fas fa-file-invoice mr-2"></i>PREVIEW PDF RESUME
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 px-6 border-t border-white/5 bg-cyber-black/95">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 font-mono text-xs">
+            <div class="text-center md:text-left space-y-1">
+                <p class="font-display text-sm text-white font-bold">&lt;Aravind Adunuri /&gt;</p>
+                <p class="text-cyber-muted">Built with passion and technical precision.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-6 text-slate-400">
+                <a href="#home" class="hover:text-cyber-cyan transition-colors">Home</a>
+                <a href="#about" class="hover:text-cyber-cyan transition-colors">About</a>
+                <a href="#skills" class="hover:text-cyber-cyan transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-cyber-cyan transition-colors">Projects</a>
+                <a href="#education" class="hover:text-cyber-cyan transition-colors">Education</a>
+                <a href="#contact" class="hover:text-cyber-cyan transition-colors">Contact</a>
+            </div>
+
+            <p class="text-cyber-muted text-center md:text-right">
+                © 2026 Aravind Adunuri. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+
+    <div id="resumePortal"
+        class="fixed inset-0 z-50 overflow-y-auto bg-cyber-black/95 backdrop-blur-xl hidden p-4 md:p-8">
+        <div
+            class="max-w-4xl mx-auto glass-card rounded-2xl border border-cyber-cyan/30 shadow-neon-cyan relative overflow-hidden">
+
+            <div
+                class="sticky top-0 bg-cyber-dark/95 z-10 px-6 py-4 border-b border-white/5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span class="w-2.5 h-2.5 rounded-full bg-cyber-cyan animate-pulse"></span>
+                    <span class="font-mono text-xs text-cyber-cyan tracking-widest uppercase">SECURE RESUME PREVIEW
+                        PORTAL</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="window.print()"
+                        class="px-3 py-1.5 rounded bg-cyber-cyan/15 hover:bg-cyber-cyan text-cyber-cyan hover:text-cyber-black border border-cyber-cyan/30 text-xs font-mono transition-all">
+                        <i class="fas fa-print mr-1"></i> PRINT / SAVE PDF
+                    </button>
+                    <button onclick="closeResumePortal()"
+                        class="px-3 py-1.5 rounded bg-red-500/15 hover:bg-red-500 text-red-500 hover:text-white border border-red-500/30 text-xs font-mono transition-all">
+                        <i class="fas fa-times mr-1"></i> CLOSE PREVIEW
+                    </button>
+                </div>
+            </div>
+
+            <div id="printableResumeArea"
+                class="p-6 md:p-12 space-y-8 bg-white text-black selection:bg-slate-300 selection:text-black font-sans leading-relaxed text-xs">
+
+                <div class="border-b-2 border-black pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="space-y-1">
+                        <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">ARAVIND ADUNURI</h1>
+                        <h2 class="text-sm font-bold text-slate-700 font-mono tracking-wide uppercase">Aspiring Java
+                            Backend & Full-Stack Developer</h2>
+                    </div>
+                    <div class="text-[11px] font-mono text-left md:text-right text-slate-600 space-y-1">
+                        <p><i class="fas fa-map-marker-alt mr-1"></i> Jangaon, Telangana, India</p>
+                        <p><i class="fas fa-envelope mr-1"></i> aravindadunuri07@gmail.com</p>
+                        <p><i class="fas fa-phone mr-1"></i> +91-6309791871</p>
+                        <p class="pt-1">
+                            <a href="https://www.linkedin.com/in/aravind-adunuri/" target="_blank"
+                                class="hover:underline font-bold text-black"><i class="fab fa-linkedin mr-1"></i>
+                                LinkedIn</a> |
+                            <a href="https://github.com/ARAVINDADUNURI" target="_blank"
+                                class="hover:underline font-bold text-black"><i class="fab fa-github mr-1"></i>
+                                GitHub</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <h3
+                        class="text-xs font-bold tracking-widest text-slate-900 border-b border-slate-300 pb-1 uppercase">
+                        Professional Summary</h3>
+                    <p class="text-slate-700 text-[11px] leading-relaxed">
+                        Aspiring Java Backend Developer with hands-on internship experience in designing and developing
+                        applications using Java, Spring Boot, JDBC, Hibernate, and MySQL. Strong understanding of
+                        Object-Oriented Programming, Collections Framework, and Database Management. Experienced in
+                        building backend applications and implementing efficient database operations. Passionate about
+                        developing scalable software solutions and continuously enhancing technical expertise in backend
+                        development.
+                    </p>
+                </div>
+
+                <div class="space-y-4">
+                    <h3
+                        class="text-xs font-bold tracking-widest text-slate-900 border-b border-slate-300 pb-1 uppercase">
+                        Professional Experience</h3>
+
+                    <div class="space-y-2">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-900">Java Development Intern</h4>
+                                <p class="text-[11px] text-slate-600 font-semibold font-mono">Cognifyz Technologies
+                                    (Remote Deployment)</p>
+                            </div>
+                            <span class="text-[10px] font-mono text-slate-600 bg-slate-100 py-0.5 px-2.5 rounded">March
+                                2026 - April 2026</span>
+                        </div>
+                        <ul class="list-disc list-inside text-[11px] text-slate-700 space-y-1.5 pl-1 leading-relaxed">
+                            <li>Enhanced backend logic by implementing OOP and collections, improving application
+                                performance by <strong class="text-slate-900">15%</strong>.</li>
+                            <li>Collaborated on development tasks leading to a <strong
+                                    class="text-slate-900">10%</strong> reduction in debugging time.</li>
+                            <li>Assisted in building Java-based features contributing to project deadlines being met
+                                consistently.</li>
+                            <li>Applied core Java concepts to real-world problems resulting in improved code
+                                maintainability.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h3
+                        class="text-xs font-bold tracking-widest text-slate-900 border-b border-slate-300 pb-1 uppercase">
+                        Core Projects</h3>
+
+                    <div class="space-y-1.5">
+                        <h4 class="text-xs font-bold text-slate-900">Food Order Management System</h4>
+                        <p class="text-[10px] text-slate-600 font-semibold font-mono">Tech Stack: Java, Spring Boot,
+                            Spring Data JPA, Hibernate, MySQL Database, REST APIs</p>
+                        <p class="text-[11px] text-slate-700 leading-relaxed">
+                            Developed a Food Order Management System using Java, Spring Boot, Spring Data JPA,
+                            Hibernate, and MySQL. Created REST APIs for food item, order, and inventory management.
+                            Implemented CRUD operations, validation, and exception handling to ensure data integrity and
+                            reliability. Established JPA entity relationships to efficiently manage orders and
+                            associated order items.
+                        </p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <h4 class="text-xs font-bold text-slate-900">Music Player Application</h4>
+                        <p class="text-[10px] text-slate-600 font-semibold font-mono">Tech Stack: Core Java SE, OOP,
+                            Collections Framework (ArrayLists)</p>
+                        <p class="text-[11px] text-slate-700 leading-relaxed">
+                            Created a console-based music player in Core Java utilizing ArrayLists to organize 100+
+                            songs. Implemented standard audio controls (play, pause, next, previous) enhancing user
+                            experience. Developed efficient playlist handling saving users 15% time in song management.
+                            Applied Java collections to improve data processing speed by 18%.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3
+                        class="text-xs font-bold tracking-widest text-slate-900 border-b border-slate-300 pb-1 uppercase">
+                        Technical Skills Inventory</h3>
+
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-y-3 gap-x-6 text-[11px] text-slate-700">
+                        <div>
+                            <p class="font-bold text-slate-900">Programming Languages</p>
+                            <p class="mt-0.5">Java, Python, SQL Schema Logic</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-900">Backend Technologies</p>
+                            <p class="mt-0.5">JDBC, Servlets, JSP, Spring Boot, Hibernate, JPA</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-900">Databases & Web APIs</p>
+                            <p class="mt-0.5">MySQL Database, MongoDB (NoSQL), REST APIs</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-900">Tools & Version Control</p>
+                            <p class="mt-0.5">Maven, Git, GitHub, Eclipse, IntelliJ IDEA</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-900">Core JVM Engineering</p>
+                            <p class="mt-0.5">OOP, Collections, Exceptions, Multithreading</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-slate-900">Soft Skills Inventory</p>
+                            <p class="mt-0.5">Collaboration, Analytical Mindset, Quick Learner</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3
+                        class="text-xs font-bold tracking-widest text-slate-900 border-b border-slate-300 pb-1 uppercase">
+                        Education</h3>
+                    <div class="flex justify-between items-start text-[11px] text-slate-700">
+                        <div>
+                            <p class="font-bold text-slate-900">Bachelor of Technology (B.Tech) in Computer Science
+                                (AIML)</p>
+                            <p class="text-slate-600 font-semibold">Jayamukhi Institute of Technological Sciences,
+                                Narsampet, Warangal</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-mono text-slate-600">2022 - 2026</p>
+                            <p class="font-bold text-slate-900">GPA: 8.00 / 10</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3
+                        class="text-xs font-bold tracking-widest text-slate-900 border-b border-slate-300 pb-1 uppercase">
+                        Professional Certifications</h3>
+                    <ul class="list-disc list-inside text-[11px] text-slate-700 space-y-1 leading-relaxed">
+                        <li><strong>Hands-on Java</strong> - Frontlines Edu Tech Private Limited (FLM)</li>
+                        <li><strong>Python for Data Science</strong> - IBM Cognitive Class Academy</li>
+                        <li><strong>Tata Gen AI Powered Data Analytics Job Simulation</strong> - Virtual Client Sandbox
+                        </li>
+                        <li><strong>Data Analytics Certification</strong> - Deloitte Virtual Experience</li>
+                        <li><strong>Introduction to R Programming</strong> - Infosys Training Academy</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Web Audio Synth Core for premium haptic sound effects
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        function playBeep(freq = 440, duration = 0.08, type = 'sine') {
+            if (isMuted) return;
+            try {
+                initAudioContext();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log("Audio contexts pending permissions...");
+            }
+        }
+
+        function toggleAudio() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('audioIcon');
+            if (isMuted) {
+                icon.className = 'fas fa-volume-mute';
+                showHUDNotification('Haptic UI Audio muted.');
+            } else {
+                icon.className = 'fas fa-volume-up';
+                showHUDNotification('Haptic UI Audio active.');
+                playBeep(800, 0.15, 'triangle');
+            }
+        }
+
+        // Attach haptic hover sounds globally to anchors & buttons
+        document.querySelectorAll('a, button, input, textarea').forEach(elem => {
+            elem.addEventListener('mouseenter', () => {
+                playBeep(520, 0.02, 'sine');
+            });
+            elem.addEventListener('click', () => {
+                playBeep(700, 0.06, 'triangle');
+            });
+        });
+
+        // SYSTEM HUD NOTIFICATION CONTROLS
+        function showHUDNotification(text) {
+            const block = document.getElementById('hudNotification');
+            const innerText = document.getElementById('notificationText');
+            innerText.textContent = text;
+            block.style.transform = "translateX(0)";
+            block.style.opacity = "1";
+            playBeep(900, 0.1, 'triangle');
+
+            setTimeout(() => {
+                block.style.transform = "translateX(24rem)";
+                block.style.opacity = "0";
+            }, 4000);
+        }
+
+        // SCROLL TELEMETRY ENGINE
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showHUDNotification('Returning telemetry parameters to coordinate vector [0, 0].');
+        }
+
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('mainHeader');
+            if (window.scrollY > 40) {
+                header.classList.add('bg-cyber-black/95', 'shadow-lg', 'border-b-cyber-cyan/20');
+            } else {
+                header.classList.remove('bg-cyber-black/95', 'shadow-lg', 'border-b-cyber-cyan/20');
+            }
+        });
+
+        // MOBILE SIDEBAR METRICS
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            playBeep(400, 0.1, 'square');
+        });
+
+        function toggleMobileNav() {
+            mobileMenu.classList.add('hidden');
+        }
+
+        // ROTATING TYPEWRITER ANIMATION
+        const textOptions = [
+            "Full Stack Developer",
+            "Java Backend Developer",
+            "React Frontend Developer",
+            "Problem Solver",
+            "AI & ML Enthusiast"
+        ];
+        let currentOptionIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typedTextSpan = document.getElementById('typedText');
+
+        function type() {
+            const currentFullText = textOptions[currentOptionIndex];
+
+            if (isDeleting) {
+                typedTextSpan.textContent = currentFullText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typedTextSpan.textContent = currentFullText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 30 : 80;
+
+            if (!isDeleting && charIndex === currentFullText.length) {
+                typeSpeed = 2000; // Pause at completion
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                currentOptionIndex = (currentOptionIndex + 1) % textOptions.length;
+                typeSpeed = 350; // Delay before next
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        // INTERACTIVE TELEMETRY PREVIEW PORTAL
+        function triggerResumePortal() {
+            document.getElementById('resumePortal').classList.remove('hidden');
+            document.body.style.overflow = "hidden";
+            showHUDNotification("Accessing virtual resume workspace... COMPLETED");
+            playBeep(920, 0.2, 'triangle');
+        }
+
+        function closeResumePortal() {
+            document.getElementById('resumePortal').classList.add('hidden');
+            document.body.style.overflow = "auto";
+            showHUDNotification("Secure Preview Portal Disconnected.");
+        }
+
+        // SUBMIT SECURE TRANSIT SIGNAL FORM
+        function handleFormSubmission(event) {
+            event.preventDefault();
+            const name = document.getElementById('formName').value;
+            const email = document.getElementById('formEmail').value;
+            const subject = document.getElementById('formSubject').value;
+
+            showHUDNotification(`Transmitting Signal Package: ${subject.toUpperCase()}...`);
+            playBeep(300, 0.4, 'sawtooth');
+
+            setTimeout(() => {
+                showHUDNotification(`SIGNAL ROUTED SECURELY! Thank you, ${name}.`);
+                document.getElementById('contactForm').reset();
+            }, 2000);
+        }
+
+        // JS STREAMING_CHUNK: Setting up interactive CLI command logic
+        // SECURE CONSOLE INTERFACE CONTROLLER
+        function handleTerminalSubmit(event) {
+            if (event.key === 'Enter') {
+                const inputField = document.getElementById('terminalInput');
+                const command = inputField.value.trim().toLowerCase();
+                const outputArea = document.getElementById('terminalOutput');
+
+                playBeep(450, 0.05, 'square');
+
+                // Add Echo Line
+                const echoRow = document.createElement('div');
+                echoRow.className = "text-cyber-cyan";
+                echoRow.innerHTML = `<span class="text-slate-500">guest@aravind-node:~$</span> ${inputField.value}`;
+                outputArea.appendChild(echoRow);
+
+                // Execution Router
+                const responseRow = document.createElement('div');
+                responseRow.className = "text-xs pl-3 text-slate-300 space-y-1";
+
+                if (command === 'help') {
+                    responseRow.innerHTML = `
+                        Available queries on active node pipelines:<br>
+                        - <span class="text-cyber-cyan">skills</span>      : Print Aravind's development stack indices.<br>
+                        - <span class="text-cyber-cyan">projects</span>    : List core Spring Boot and Java App IDs.<br>
+                        - <span class="text-cyber-cyan">contact</span>      : Display outbound coordinate links.<br>
+                        - <span class="text-cyber-violet">download</span>    : Launch secure printable document workspace.<br>
+                        - <span class="text-cyber-cyan">clear</span>       : Empty current shell buffer.
+                    `;
+                } else if (command === 'skills') {
+                    responseRow.innerHTML = `
+                        <span class="text-white font-bold">DEVELOPER WEAPONRY INDEX:</span><br>
+                        - Backend: Java SE, Spring Boot, JDBC, Servlets, JSP, Hibernate, JPA REST APIs.<br>
+                        - Frontend:  Tailwind CSS, Bootstrap, JavaScript ES6+.<br>
+                        - Storage Systems: MySQL engine (Normalized structures), MongoDB NoSQL.<br>
+                        - Environment: Maven, Git, GitHub, IntelliJ, Eclipse, VS Code, Postman.<br>
+                    `;
+                } else if (command === 'projects') {
+                    responseRow.innerHTML = `
+                        <span class="text-white font-bold">ACTIVE DIGITAL ARTIFACTS:</span><br>
+                        1. <span class="text-cyber-cyan">Food Order Management System</span>: JPA transactional cart APIs (Spring Boot + MySQL).<br>
+                        2. <span class="text-cyber-violet">Music Player Application</span>: Collections optimization array modeling in core Java SE.
+                    `;
+                } else if (command === 'contact') {
+                    responseRow.innerHTML = `
+                        <span class="text-white font-bold">TELEMETRY ACCESS CHANNELS:</span><br>
+                        - Mail Uplink: aravindadunuri07@gmail.com<br>
+                        - Voice Grid: +91 6309791871<br>
+                        - Link nodes: <a href="https://github.com/ARAVINDADUNURI" target="_blank" class="text-cyber-cyan underline">github.com/ARAVINDADUNURI</a>
+                    `;
+                } else if (command === 'download') {
+                    responseRow.innerHTML = `<span class="text-emerald-400 font-bold">Accessing Secure PDF viewport channel... Done.</span>`;
+                    setTimeout(triggerResumePortal, 1000);
+                } else if (command === 'clear') {
+                    outputArea.innerHTML = '';
+                    inputField.value = '';
+                    return;
+                } else if (command === '') {
+                    responseRow.innerHTML = '';
+                } else {
+                    responseRow.innerHTML = `<span class="text-red-500 font-bold">SYSTEM ERROR: Command '${command}' not registered in sector grid. Type 'help'.</span>`;
+                }
+
+                outputArea.appendChild(responseRow);
+                inputField.value = '';
+                outputArea.scrollTop = outputArea.scrollHeight;
+            }
+        }
+
+        // ==========================================================
+        //  INTERACTIVE NEURAL PARTICLE CANVAS CONTROLLERS           
+        // ==========================================================
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        const maxParticles = 60;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5 + 0.5;
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.speedY = Math.random() * 0.4 - 0.2;
+                this.color = Math.random() > 0.5 ? '#00D4FF' : '#7B2FFF';
+            }
+
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function setupParticles() {
+            particles = [];
+            for (let i = 0; i < maxParticles; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function drawLines() {
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dist = Math.hypot(particles[i].x - particles[j].x, particles[i].y - particles[j].y);
+                    if (dist < 130) {
+                        ctx.beginPath();
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(0, 212, 255, ${0.12 - dist / 130})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            drawLines();
+            requestAnimationFrame(animateBg);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            setupParticles();
+        });
+
+        // ==========================================================
+        //  SCROLL INTERSECTING STATISTICS & TRANSITION ENGINES      
+        // ==========================================================
+        // JS STREAMING_CHUNK: Animating numeric meters on scroll viewport trigger
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-count]');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const countUp = () => {
+                    const current = +counter.innerText;
+                    const increment = Math.ceil(target / 40);
+                    if (current < target) {
+                        counter.innerText = Math.min(target, current + increment);
+                        setTimeout(countUp, 30);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                countUp();
+            });
+        }
+
+        // Active Section Navigation Highlights
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 120) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-cyber-cyan');
+                link.classList.add('text-slate-400');
+                if (link.getAttribute('data-section') === current) {
+                    link.classList.remove('text-slate-400');
+                    link.classList.add('text-cyber-cyan');
+                }
+            });
+        });
+
+        // ==========================================================
+        //  WINDOW ONLOAD ENGINE                                     
+        // ==========================================================
+        window.onload = function () {
+            resizeCanvas();
+            setupParticles();
+            animateBg();
+            setTimeout(type, 800);
+
+            // Set up counter observer trigger once
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const aboutSection = document.getElementById('about');
+            if (aboutSection) observer.observe(aboutSection);
+
+            setTimeout(() => {
+                showHUDNotification("ARAVIND_ADUNURI_PORTFOLIO Online. Ready to shortlist.");
+            }, 2500);
+        }
+    </script>
+</body>
+
+</html>
